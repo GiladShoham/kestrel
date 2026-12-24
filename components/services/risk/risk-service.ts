@@ -3,7 +3,7 @@ import { requireUser } from '@kestrel/access/session';
 import type { PortfolioClient } from '@kestrel/clients/portfolio';
 import type { DomainEvents } from '@kestrel/contracts/events';
 import type { OrderDraft } from '@kestrel/contracts/orders';
-import type { KillSwitchState, RiskLimit, RiskStatus } from '@kestrel/contracts/risk';
+import type { KillSwitchState, LimitUsageLevel, RiskLimitId, RiskStatus } from '@kestrel/contracts/risk';
 import type { AuditLog } from '@kestrel/data/audit-log';
 import { checkOrder, measureUsage } from '@kestrel/engine/risk-rules';
 import type { EventBus } from '@kestrel/lib/event-bus';
@@ -21,7 +21,7 @@ export interface RiskServiceDependencies {
 
 export interface RiskService {
   app: Hono;
-  /** Measures the limits and announces each one that has just been breached. */
+  /** Measures the limits and announces each one whose level has changed. */
   watchLimits(): Promise<void>;
 }
 
@@ -29,7 +29,7 @@ export interface RiskService {
 export function createRiskService({ audit, portfolio, bus }: RiskServiceDependencies): RiskService {
   const app = createServiceApp('risk');
   const limits = structuredClone(defaultLimits);
-  const announced = new Set<RiskLimit['id']>();
+  const lastLevels = new Map<RiskLimitId, LimitUsageLevel>();
   let killSwitch: KillSwitchState = { engaged: false };
   let largestOrder = 0;
 
@@ -94,11 +94,9 @@ export function createRiskService({ audit, portfolio, bus }: RiskServiceDependen
     async watchLimits() {
       for (const usage of await readUsage()) {
         const { id } = usage.limit;
-        if (usage.level !== 'breached') announced.delete(id);
-        else if (!announced.has(id)) {
-          announced.add(id);
-          void bus.publish('risk.limit-breached', usage);
-        }
+        if (usage.level === (lastLevels.get(id) ?? 'ok')) continue;
+        lastLevels.set(id, usage.level);
+        void bus.publish('risk.limit-usage-changed', usage);
       }
     },
   };

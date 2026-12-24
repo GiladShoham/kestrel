@@ -22,6 +22,8 @@ export interface DomainEvents {
   'strategy.status-changed': StrategyStatusEvent;
   'risk.kill-switch-changed': KillSwitchState;
   'risk.limit-breached': LimitUsage;
+  /** A limit moved between `ok`, `warning` and `breached`. */
+  'risk.limit-usage-changed': LimitUsage;
 }
 
 export type ActivitySeverity = 'info' | 'warning' | 'critical';

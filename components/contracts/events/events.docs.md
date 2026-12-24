@@ -24,5 +24,8 @@ const bus = createEventBus<DomainEvents>();
 | `strategy.status-changed` | strategies | notifications |
 | `risk.kill-switch-changed` | risk | orders, strategies, notifications |
 | `risk.limit-breached` | risk | notifications |
+| `risk.limit-usage-changed` | risk | Open to any service |
+
+`risk.limit-usage-changed` carries the usage of a limit each time its level changes, in both directions.
 
 Topics are strings on the wire, so renaming one or changing a payload affects services that never import each other. Check every consumer in the table first.

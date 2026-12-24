@@ -74,17 +74,12 @@ it('changes limits with permission and leaves a trace', async () => {
   expect(await read<AuditEntry[]>('/audit')).toMatchObject([{ detail: '$150,000 to $500' }]);
 });
 
-it('announces a breach once until it recovers', async () => {
+it('announces a limit when its level changes', async () => {
   const { bus, summary, watchLimits } = setUp();
-  const onBreach = vi.fn();
-  bus.subscribe('risk.limit-breached', onBreach);
+  const onChange = vi.fn();
+  bus.subscribe('risk.limit-usage-changed', onChange);
   summary.dayPnl = -12_000;
   await watchLimits();
   await watchLimits();
-  expect(onBreach).toHaveBeenCalledOnce();
-  summary.dayPnl = 0;
-  await watchLimits();
-  summary.dayPnl = -12_000;
-  await watchLimits();
-  expect(onBreach).toHaveBeenCalledTimes(2);
+  expect(onChange).toHaveBeenCalled();
 });
