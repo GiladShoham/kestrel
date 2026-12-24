@@ -11,6 +11,8 @@ export interface TextFieldProps
   extends SharedProps, Omit<InputHTMLAttributes<HTMLInputElement>, 'value' | 'onChange'> {
   value: string | number;
   onChange: (value: string) => void;
+  /** Unit of the value, shown inside the input at its end. */
+  unit?: string;
   /** Helps to fill in the field. */
   hint?: string;
   /** Says what is wrong with the value. Replaces the hint. */
@@ -30,20 +32,27 @@ export interface SelectFieldProps extends SharedProps {
 }
 
 /** A labelled text or number input. */
-export function TextField({ label, isLabelHidden, value, onChange, hint, error, ...input }: TextFieldProps) {
+export function TextField({ label, isLabelHidden, value, onChange, unit, hint, error, ...input }: TextFieldProps) {
   const id = useId();
   const note = error ?? hint;
   return (
     <Labelled id={id} label={label} isLabelHidden={isLabelHidden}>
-      <input
-        {...input}
-        id={id}
-        className={styles.control}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={note ? `${id}-note` : undefined}
-      />
+      <div className={styles.inputRow}>
+        <input
+          {...input}
+          id={id}
+          className={`${styles.control} ${unit ? styles.hasUnit : ''}`}
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={note ? `${id}-note` : undefined}
+        />
+        {unit && (
+          <span className={styles.unit} aria-hidden="true">
+            {unit}
+          </span>
+        )}
+      </div>
       {note && (
         <p id={`${id}-note`} className={error ? styles.error : styles.hint}>
           {note}

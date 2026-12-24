@@ -27,6 +27,24 @@
   border-radius: var(--radius);
 }
 
+.inputRow {
+  position: relative;
+}
+
+.hasUnit {
+  padding-right: 52px;
+}
+
+.unit {
+  position: absolute;
+  top: 50%;
+  right: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--text-s);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
 .control:disabled {
   color: var(--text-muted);
   cursor: not-allowed;
