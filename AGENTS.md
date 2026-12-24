@@ -1,6 +1,6 @@
 # Reviewing changes in this repository
 
-This codebase is a graph of components (`components/<scope>/<name>`). Review a change as a change to that graph first, and as lines of code last. The `comap` CLI derives the graph, the public APIs and the impact from the source.
+This codebase is a graph of components (`components/<scope>/<name>`). Review a change as a change to that graph first, and as lines of code last. The `comap` CLI derives the graph, the public APIs and the impact from the source. If the command is missing: `npm install -g @shohamgilad/comap`.
 
 ## Steps
 
