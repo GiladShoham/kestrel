@@ -3,12 +3,20 @@ import type { DomainEvents } from '@kestrel/contracts/events';
 import type { Role } from '@kestrel/contracts/identity';
 import type { Order, OrderDraft } from '@kestrel/contracts/orders';
 import type { MarkedPosition, PortfolioSummary } from '@kestrel/contracts/portfolio';
+import type { LimitUsage } from '@kestrel/contracts/risk';
 import { createStrategiesStore, seedStrategies } from '@kestrel/data/strategies-store';
 import { createEventBus } from '@kestrel/lib/event-bus';
 import { expect, it, vi } from 'vitest';
 import { createStrategiesService } from './index';
 
-function setUp({ engaged = false, held = 0, working = [] as Partial<Order>[] } = {}) {
+const exposure = (utilisation: number): LimitUsage => ({
+  limit: { id: 'gross-exposure', label: 'Gross exposure', maximum: 1000 },
+  used: utilisation * 1000,
+  utilisation,
+  level: 'warning',
+});
+
+function setUp({ engaged = false, held = 0, working = [] as Partial<Order>[], utilisation = 0.6 } = {}) {
   const store = createStrategiesStore(seedStrategies().filter(({ symbol }) => symbol === 'ORCA'));
   const bus = createEventBus<DomainEvents>();
   const place = vi.fn(async (draft: OrderDraft) => draft as Order);
@@ -21,7 +29,7 @@ function setUp({ engaged = false, held = 0, working = [] as Partial<Order>[] } =
     },
     orders: { list: async () => working as Order[], place },
     portfolio: { getSummary: async () => ({ positions: [position] }) as PortfolioSummary },
-    risk: { getStatus: async () => ({ killSwitch: { engaged }, usage: [] }) },
+    risk: { getStatus: async () => ({ killSwitch: { engaged }, usage: [exposure(utilisation)] }) },
   });
   const post = (path: string, body: unknown = {}, role: Role = 'trader') =>
     service.app.request(path, {
@@ -71,6 +79,24 @@ it('sends nothing when paused, in position or still filling', async () => {
     await tradeSignals();
     expect(place).not.toHaveBeenCalled();
   }
+});
+
+it('holds back orders that add exposure near the limit', async () => {
+  const atCeiling = setUp({ utilisation: 0.9 });
+  await atCeiling.tradeSignals();
+  expect(atCeiling.place).toHaveBeenCalledOnce();
+
+  for (const held of [0, 100]) {
+    const { tradeSignals, place } = setUp({ utilisation: 0.91, held });
+    await tradeSignals();
+    expect(place).not.toHaveBeenCalled();
+  }
+});
+
+it('still closes positions near the limit, without opening the other side', async () => {
+  const { tradeSignals, place } = setUp({ utilisation: 0.95, held: -300 });
+  await tradeSignals();
+  expect(place).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ side: 'buy', quantity: 300 }));
 });
 
 it('runs backtests and explains bad requests', async () => {

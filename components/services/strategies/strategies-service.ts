@@ -14,6 +14,7 @@ import type { EventBus } from '@kestrel/lib/event-bus';
 import { createServiceApp } from '@kestrel/lib/service-host';
 import type { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
+import { isNearExposureLimit, keepReducingPart } from './hold-back';
 import { parseBacktestRequest } from './parse-backtest-request';
 
 export interface StrategiesServiceDependencies {
@@ -27,7 +28,10 @@ export interface StrategiesServiceDependencies {
 
 export interface StrategiesService {
   app: Hono;
-  /** Reads the signal of every running strategy and sends the orders that follow. */
+  /**
+   * Reads the signal of every running strategy and sends the orders that follow.
+   * Near the gross exposure limit it only sends what closes a position.
+   */
   tradeSignals(): Promise<void>;
 }
 
@@ -87,7 +91,12 @@ export function createStrategiesService(dependencies: StrategiesServiceDependenc
   return {
     app,
     async tradeSignals() {
-      const [allOrders, summary] = await Promise.all([orders.list(), portfolio.getSummary()]);
+      const [allOrders, summary, { usage }] = await Promise.all([
+        orders.list(),
+        portfolio.getSummary(),
+        risk.getStatus(),
+      ]);
+      const holdsBack = isNearExposureLimit(usage);
       const busy = new Set(allOrders.filter(isWorking).map(({ strategyId }) => strategyId));
 
       for (const { id } of running()) {
@@ -95,8 +104,10 @@ export function createStrategiesService(dependencies: StrategiesServiceDependenc
         if (busy.has(id)) continue;
         const strategy = find(id);
         const prices = (await marketData.getHistory(strategy.symbol, 'minute')).map(({ price }) => price);
-        const held = summary.positions.find(({ book, symbol }) => book === id && symbol === strategy.symbol);
-        const draft = orderForSignal(strategy, readSignal(strategy, prices), held?.quantity ?? 0);
+        const position = summary.positions.find(({ book, symbol }) => book === id && symbol === strategy.symbol);
+        const held = position?.quantity ?? 0;
+        const wanted = orderForSignal(strategy, readSignal(strategy, prices), held);
+        const draft = wanted && holdsBack ? keepReducingPart(wanted, held) : wanted;
         // The strategy may have been paused while the prices were on their way.
         if (draft && store.get(id)?.status === 'running') await orders.place(draft);
       }
