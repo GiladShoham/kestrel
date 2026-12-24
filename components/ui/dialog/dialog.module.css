@@ -1,0 +1,24 @@
+.dialog {
+  width: min(420px, calc(100vw - 32px));
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  color: var(--text);
+}
+
+.dialog::backdrop {
+  background: rgb(7 12 17 / 72%);
+}
+
+.content {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+.title {
+  font-size: 1.125rem;
+  font-weight: 650;
+  font-stretch: 108%;
+}

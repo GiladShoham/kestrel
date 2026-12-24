@@ -1,0 +1,23 @@
+.tile {
+  min-width: 0;
+}
+
+.label,
+.detail {
+  color: var(--text-muted);
+  font-size: var(--text-s);
+}
+
+.value {
+  font-size: var(--text-l);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.up {
+  color: var(--up-text);
+}
+
+.down {
+  color: var(--down-text);
+}

@@ -1,0 +1,94 @@
+:root {
+  color-scheme: dark;
+
+  --page: #111a23;
+  --surface: #1a2633;
+  --raised: #233343;
+  --line: #2d3f51;
+  --line-strong: #48607a;
+
+  --text: #e9eff5;
+  --text-muted: #a5b6c6;
+  --text-on-fill: #0c151d;
+
+  --up: #35b597;
+  --up-text: #4fcfb0;
+  --down: #e8734a;
+  --down-text: #f58f69;
+  --accent: #5b9fe0;
+  --accent-text: #8fc0f0;
+  --warning: #f0c04a;
+  --critical-text: #ffa3a3;
+
+  --font: 'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --text-s: 0.75rem;
+  --text-m: 0.8125rem;
+  --text-l: 1rem;
+  --text-xl: 1.5rem;
+  --text-xxl: 2.25rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --radius: 4px;
+
+  --hazard: repeating-linear-gradient(-45deg, var(--warning) 0 10px, #1b1a12 10px 20px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 400 var(--text-m) / 1.45 var(--font);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  font-variant-numeric: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--text-on-fill);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

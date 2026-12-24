@@ -1,0 +1,78 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: filter 120ms;
+}
+
+.button:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+
+.button:active:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  background: var(--raised);
+  border-color: var(--line);
+  color: var(--text-muted);
+}
+
+.button[aria-busy] {
+  cursor: progress;
+}
+
+.small {
+  min-height: 24px;
+  padding: 0 var(--space-2);
+  font-size: var(--text-s);
+}
+
+.medium {
+  min-height: 32px;
+  padding: 0 var(--space-3);
+}
+
+.large {
+  min-height: 42px;
+  padding: 0 var(--space-4);
+  font-size: var(--text-l);
+}
+
+.primary {
+  background: var(--accent);
+  color: var(--text-on-fill);
+}
+
+.secondary {
+  background: var(--raised);
+  border-color: var(--line-strong);
+}
+
+.quiet {
+  background: transparent;
+  color: var(--accent-text);
+}
+
+.buy {
+  background: var(--up);
+  color: var(--text-on-fill);
+}
+
+.sell {
+  background: var(--down);
+  color: var(--text-on-fill);
+}
+
+.danger {
+  background: var(--warning);
+  color: var(--text-on-fill);
+}

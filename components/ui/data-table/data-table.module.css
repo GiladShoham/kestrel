@@ -1,0 +1,89 @@
+.container {
+  container-type: inline-size;
+}
+
+.scroller {
+  overflow: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-stretch: 92%;
+}
+
+.table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 5px var(--space-2);
+  background: var(--surface);
+  box-shadow: inset 0 -1px var(--line);
+  color: var(--text-muted);
+  font-size: var(--text-s);
+  font-weight: 500;
+  text-align: start;
+  white-space: nowrap;
+}
+
+.table td {
+  height: 32px;
+  padding: 3px var(--space-2);
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+  white-space: nowrap;
+}
+
+.table tr > :first-child {
+  padding-left: var(--space-3);
+}
+
+.table tr > :last-child {
+  padding-right: var(--space-3);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table .end {
+  text-align: end;
+}
+
+.sortButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.sortButton:hover {
+  color: var(--text);
+}
+
+.selectable {
+  cursor: pointer;
+}
+
+.selectable:hover {
+  background: color-mix(in srgb, var(--raised) 60%, transparent);
+}
+
+.selectable[aria-selected='true'] {
+  background: var(--raised);
+  box-shadow: inset 3px 0 var(--accent);
+}
+
+.selectable:focus-visible {
+  outline-offset: -2px;
+}
+
+.empty {
+  padding: var(--space-4) var(--space-3);
+  color: var(--text-muted);
+}
+
+@container (max-width: 620px) {
+  .table .optional {
+    display: none;
+  }
+}
