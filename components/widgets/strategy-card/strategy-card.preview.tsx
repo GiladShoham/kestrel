@@ -35,7 +35,7 @@ export function Running() {
 }
 
 export function Paused() {
-  return <Example strategy={{ ...strategy, status: 'paused' }} dayPnl={-240} heldQuantity={0} />;
+  return <Example strategy={{ ...strategy, status: 'paused', templateId: 'fast-trend' }} dayPnl={-240} heldQuantity={0} />;
 }
 
 export function Blocked() {
