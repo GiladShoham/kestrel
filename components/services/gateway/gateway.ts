@@ -59,7 +59,6 @@ export function createGateway({ users, upstreams }: GatewayOptions): Hono {
         method: request.method,
         headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
         body: hasBody ? await request.text() : undefined,
-        signal: request.signal,
       });
       return new Response(response.body, response);
     } catch {
