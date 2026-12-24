@@ -21,7 +21,9 @@ export function runBacktest(request: BacktestRequest, history: PricePoint[]): Ba
     const signal = readSignal(request, prices.slice(0, day + 1));
     const order = orderForSignal(strategy, signal, position.quantity);
     if (order) {
-      const next = applyFill(position, { ...order, price, fee: estimateFee({ ...order, price }) });
+      const { side, quantity } = order;
+      const fee = estimateFee({ side, quantity, notional: quantity * price, venue: 'dark-pool' });
+      const next = applyFill(position, { side, quantity, price, fee });
       if (position.quantity !== 0) roundTrips.push(next.realisedPnl - position.realisedPnl);
       position = next;
       tradeCount += 1;

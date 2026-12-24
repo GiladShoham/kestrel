@@ -4,7 +4,7 @@ import type { MarketDataClient } from '@kestrel/clients/market-data';
 import type { RiskClient } from '@kestrel/clients/risk';
 import type { DomainEvents } from '@kestrel/contracts/events';
 import type { Quote } from '@kestrel/contracts/market-data';
-import { isWorking, type Order, type OrderDraft, type OrderEstimate } from '@kestrel/contracts/orders';
+import { defaultVenue, isWorking, type Order, type OrderDraft, type OrderEstimate } from '@kestrel/contracts/orders';
 import type { OrdersStore } from '@kestrel/data/orders-store';
 import { estimateFee } from '@kestrel/engine/fees';
 import type { EventBus } from '@kestrel/lib/event-bus';
@@ -56,11 +56,9 @@ export function createOrdersService({ store, marketData, risk, bus }: OrdersServ
   app.get('/estimate', async (c) => {
     const draft = parseOrderDraft(c.req.query());
     const price = expectedPrice(draft, await quoteFor(draft.symbol));
-    const estimate: OrderEstimate = {
-      price,
-      notional: price * draft.quantity,
-      fee: estimateFee({ ...draft, price }),
-    };
+    const notional = price * draft.quantity;
+    const { side, quantity, venue = defaultVenue } = draft;
+    const estimate: OrderEstimate = { price, notional, fee: estimateFee({ side, quantity, notional, venue }) };
     return c.json(estimate);
   });
 
