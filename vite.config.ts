@@ -14,5 +14,5 @@ export default defineConfig({
   resolve: { alias: { '@kestrel': `${root}components` } },
   server: { port: webPort, strictPort: true, proxy },
   preview: { port: webPort, strictPort: true, proxy },
-  build: { outDir: `${root}dist`, emptyOutDir: true },
+  build: { outDir: `${root}dist`, emptyOutDir: true, chunkSizeWarningLimit: 700 },
 });
