@@ -2,6 +2,7 @@ import '@kestrel/ui/theme';
 import { useSession } from '@kestrel/hooks/use-session';
 import { BacktestPage } from '@kestrel/pages/backtest';
 import { DashboardPage } from '@kestrel/pages/dashboard';
+import { MarketplacePage } from '@kestrel/pages/marketplace';
 import { OrdersPage } from '@kestrel/pages/orders';
 import { RiskPage } from '@kestrel/pages/risk';
 import { StrategiesPage } from '@kestrel/pages/strategies';
@@ -36,6 +37,7 @@ function Desk() {
           <Route path="/" element={<DashboardPage />} />
           <Route path="/orders" element={<OrdersPage />} />
           <Route path="/strategies" element={<StrategiesPage />} />
+          <Route path="/marketplace" element={<MarketplacePage />} />
           <Route path="/risk" element={<RiskPage />} />
           <Route path="/backtest" element={<BacktestPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
