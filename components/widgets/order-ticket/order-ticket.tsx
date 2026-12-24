@@ -1,11 +1,15 @@
 import type { FormEvent } from 'react';
 import type { Quote } from '@kestrel/contracts/market-data';
-import type { Order, OrderDraft, OrderEstimate, OrderType } from '@kestrel/contracts/orders';
-import { formatMoney, formatPrice, formatQuantity } from '@kestrel/lib/money';
+import { defaultVenue, type Order, type OrderDraft, type OrderEstimate, type OrderType, type Venue } from '@kestrel/contracts/orders';
+import { formatQuantity } from '@kestrel/lib/money';
 import { Button } from '@kestrel/ui/button';
+import { ChoiceChips, type Choice } from '@kestrel/ui/choice-chips';
 import { SelectField, TextField } from '@kestrel/ui/field';
+import { Spacer8 } from '@kestrel/ui/spacer-8';
+import { CostSummary } from './cost-summary';
 import styles from './order-ticket.module.css';
 import { PriceKeys } from './price-keys';
+import { RecentOrders } from './recent-orders';
 import { TicketResult } from './ticket-result';
 
 export interface OrderTicketProps {
@@ -27,6 +31,13 @@ export interface OrderTicketProps {
 const typeOptions = [
   { value: 'market', label: 'Market' },
   { value: 'limit', label: 'Limit' },
+];
+
+const quantityPresets = [100, 250, 500, 1000].map((value) => ({ value, label: formatQuantity(value) }));
+
+const venues: Choice<Venue>[] = [
+  { value: 'exchange', label: 'Exchange' },
+  { value: 'dark-pool', label: 'Dark pool' },
 ];
 
 /** Form for a manual order. Pick a side by pressing the price to trade at. */
@@ -70,6 +81,7 @@ export function OrderTicket({
           type="number"
           min={1}
           step={1}
+          unit="shares"
           value={draft.quantity || ''}
           onChange={(value) => change({ quantity: Math.trunc(Number(value)) })}
         />
@@ -80,6 +92,12 @@ export function OrderTicket({
           onChange={(type) => changeType(type as OrderType)}
         />
       </div>
+      <ChoiceChips
+        label="Quantity presets"
+        choices={quantityPresets}
+        value={draft.quantity}
+        onChange={(quantity) => change({ quantity })}
+      />
       {isLimit && (
         <TextField
           label="Limit price"
@@ -91,12 +109,13 @@ export function OrderTicket({
           hint={draft.side === 'buy' ? 'Buys at this price or lower' : 'Sells at this price or higher'}
         />
       )}
-      <dl className={styles.estimate}>
-        <dt>Order value</dt>
-        <dd>{estimate ? formatMoney(estimate.notional) : 'Not yet known'}</dd>
-        <dt>Estimated fee</dt>
-        <dd>{estimate ? `$${formatPrice(estimate.fee)}` : 'Not yet known'}</dd>
-      </dl>
+      <ChoiceChips
+        label="Venue"
+        choices={venues}
+        value={draft.venue ?? defaultVenue}
+        onChange={(venue) => change({ venue })}
+      />
+      <CostSummary side={draft.side} estimate={estimate} />
       <Button
         type="submit"
         size="large"
@@ -107,6 +126,8 @@ export function OrderTicket({
         {draft.side === 'buy' ? 'Buy' : 'Sell'} {formatQuantity(draft.quantity)} {draft.symbol}
       </Button>
       <TicketResult blockedReason={blockedReason} error={error} order={lastOrder} />
+      <Spacer8 />
+      <RecentOrders symbol={draft.symbol} />
     </form>
   );
 }
