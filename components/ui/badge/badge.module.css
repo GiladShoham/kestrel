@@ -1,16 +1,22 @@
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   white-space: nowrap;
   font-weight: 500;
 }
 
 .mark {
-  width: 1em;
-  font-size: 0.75em;
-  line-height: 1;
-  text-align: center;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.solid {
+  fill: currentColor;
 }
 
 .neutral {

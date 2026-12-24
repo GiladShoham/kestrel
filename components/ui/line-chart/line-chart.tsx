@@ -22,6 +22,9 @@ export interface LineChartProps {
   emptyText?: string;
 }
 
+/** Keeps the full stroke of a line that rests on zero in the upper colour, as a percentage of the height. */
+const lineOverlap = 0.7;
+
 /** A line around zero: teal above, rust below. Point at it, or use the arrow keys, to read values. */
 export function LineChart({
   label,
@@ -82,10 +85,10 @@ export function LineChart({
       >
         <svg className={styles.canvas} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <clipPath id={`${clipId}up`}>
-            <rect x="0" y="0" width="100" height={y(0)} />
+            <rect x="0" y="0" width="100" height={y(0) + lineOverlap} />
           </clipPath>
           <clipPath id={`${clipId}down`}>
-            <rect x="0" y={y(0)} width="100" height={100 - y(0)} />
+            <rect x="0" y={y(0) + lineOverlap} width="100" height={100 - y(0)} />
           </clipPath>
           {yTicks.map((tick) => (
             <line key={tick} x1="0" x2="100" y1={y(tick)} y2={y(tick)} className={tick === 0 ? styles.zero : styles.grid} />

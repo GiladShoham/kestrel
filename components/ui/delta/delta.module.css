@@ -1,0 +1,17 @@
+.up {
+  color: var(--up-text);
+}
+
+.down {
+  color: var(--down-text);
+}
+
+.flat {
+  color: var(--text-muted);
+}
+
+.arrow {
+  margin-right: 4px;
+  font-size: 0.65em;
+  vertical-align: 0.12em;
+}
