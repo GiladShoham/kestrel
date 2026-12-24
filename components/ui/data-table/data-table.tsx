@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import styles from './data-table.module.css';
-import { nextSort, sortRows, type Sort } from './sorting';
+import { nextSort, sortRows, type DataTableSort } from './sorting';
 
 export interface DataTableColumn<Row> {
   id: string;
@@ -23,6 +23,8 @@ export interface DataTableProps<Row> {
   getRowKey: (row: Row) => string;
   /** Shown instead of rows when there are none. */
   emptyText: string;
+  /** Order the table opens with and goes back to. Without it rows keep the order they came in. */
+  defaultSort?: DataTableSort;
   /** Makes rows selectable by click, or by Enter and Space. */
   onSelectRow?: (row: Row) => void;
   /** Key of the highlighted row. */
@@ -38,11 +40,12 @@ export function DataTable<Row>({
   rows,
   getRowKey,
   emptyText,
+  defaultSort,
   onSelectRow,
   selectedKey,
   maxHeight,
 }: DataTableProps<Row>) {
-  const [sort, setSort] = useState<Sort>();
+  const [sort, setSort] = useState(defaultSort);
   const sortBy = columns.find((column) => column.id === sort?.columnId)?.sortBy;
   const classOf = (column: DataTableColumn<Row>) =>
     `${column.align === 'end' ? styles.end : ''} ${column.isOptional ? styles.optional : ''}`;
@@ -58,7 +61,7 @@ export function DataTable<Row>({
                 return (
                   <th key={column.id} scope="col" aria-sort={direction} className={classOf(column)}>
                     {column.sortBy ? (
-                      <button className={styles.sortButton} onClick={() => setSort(nextSort(sort, column.id))}>
+                      <button className={styles.sortButton} onClick={() => setSort(nextSort(sort, column.id, defaultSort))}>
                         {column.header}
                         <span aria-hidden="true">
                           {direction === undefined ? '' : direction === 'ascending' ? '\u2191' : '\u2193'}
