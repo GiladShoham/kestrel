@@ -16,7 +16,7 @@ can(user, 'kill-switch:reset'); // boolean, for disabling a control
 | Action | viewer | trader | risk-manager | admin |
 | --- | --- | --- | --- | --- |
 | `order:place`, `order:cancel` | | yes | | yes |
-| `strategy:control` | | yes | | yes |
+| `strategy:control`, `strategy:create` | | yes | | yes |
 | `backtest:run` | | yes | yes | yes |
 | `kill-switch:trip` | | yes | yes | yes |
 | `kill-switch:reset` | | | yes | yes |

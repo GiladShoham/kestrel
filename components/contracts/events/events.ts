@@ -13,12 +13,19 @@ export interface StrategyStatusEvent {
   changedBy: string;
 }
 
+export interface StrategyCreatedEvent {
+  strategy: Strategy;
+  /** Name of the user who created it. */
+  createdBy: string;
+}
+
 /** Topic to payload map for every event that crosses a service boundary. */
 export interface DomainEvents {
   'order.placed': Order;
   'order.filled': OrderFilledEvent;
   'order.cancelled': Order;
   'order.rejected': Order;
+  'strategy.created': StrategyCreatedEvent;
   'strategy.status-changed': StrategyStatusEvent;
   'risk.kill-switch-changed': KillSwitchState;
   'risk.limit-breached': LimitUsage;

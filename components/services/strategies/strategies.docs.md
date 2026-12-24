@@ -11,6 +11,8 @@ Port 4712. The only owner of `data/strategies-store`.
 | Endpoint | Permission | Does |
 | --- | --- | --- |
 | `GET /` | | Lists the strategies |
+| `GET /templates` | | Lists the marketplace templates, newest first |
+| `POST /templates/:id/clone` | `strategy:create` | Adds a paused strategy based on a template |
 | `POST /:id/run` | `strategy:control` | Starts live trading, 409 while the kill switch is on |
 | `POST /:id/pause` | `strategy:control` | Stops live trading, the position stays open |
 | `POST /backtests` | `backtest:run` | Simulates a strategy over 260 days of closes |
@@ -29,4 +31,4 @@ Strategies leave room for people. While the desk uses more than 90% of its gross
 
 ## Events
 
-Publishes `strategy.status-changed`. Listens to `risk.kill-switch-changed` and pauses everything when the switch goes on. Resetting the switch does not resume strategies: someone has to run each one again.
+Publishes `strategy.created` and `strategy.status-changed`. Listens to `risk.kill-switch-changed` and pauses everything when the switch goes on. Resetting the switch does not resume strategies: someone has to run each one again.

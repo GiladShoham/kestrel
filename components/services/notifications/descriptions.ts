@@ -28,6 +28,12 @@ export const descriptions: { [Topic in keyof DomainEvents]: Description<Topic> }
     detail: order.rejectReason ?? inWords(order),
   }),
 
+  'strategy.created': ({ strategy, createdBy }) => ({
+    severity: 'info',
+    title: `New strategy: ${strategy.name}`,
+    detail: `Created by ${createdBy}, trades ${strategy.symbol}`,
+  }),
+
   'strategy.status-changed': ({ strategy, changedBy }) => ({
     severity: 'info',
     title: `${strategy.name} is ${strategy.status}`,

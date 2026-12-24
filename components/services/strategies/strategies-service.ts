@@ -10,12 +10,14 @@ import type { Strategy, StrategyStatus } from '@kestrel/contracts/strategies';
 import type { StrategiesStore } from '@kestrel/data/strategies-store';
 import { runBacktest } from '@kestrel/engine/backtester';
 import { orderForSignal, readSignal } from '@kestrel/engine/strategy-runner';
+import { createFromTemplate, findTemplate, listTemplates } from '@kestrel/engine/strategy-templates';
 import type { EventBus } from '@kestrel/lib/event-bus';
 import { createServiceApp } from '@kestrel/lib/service-host';
 import type { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import { isNearExposureLimit, keepReducingPart } from './hold-back';
 import { parseBacktestRequest } from './parse-backtest-request';
+import { parseCloneRequest } from './parse-clone-request';
 
 export interface StrategiesServiceDependencies {
   store: StrategiesStore;
@@ -56,6 +58,20 @@ export function createStrategiesService(dependencies: StrategiesServiceDependenc
   }
 
   app.get('/', (c) => c.json(store.list()));
+
+  app.get('/templates', (c) => c.json(listTemplates()));
+
+  app.post('/templates/:id/clone', async (c) => {
+    const user = requireUser(c.req.header('authorization'));
+    assertCan(user, 'strategy:create');
+    const template = findTemplate(c.req.param('id'));
+    if (!template) throw new HTTPException(404, { message: 'No such template' });
+    const request = parseCloneRequest(await c.req.json());
+    const id = `${template.id}-${crypto.randomUUID().slice(0, 8)}`;
+    const strategy = store.save(createFromTemplate(template, request, id));
+    void bus.publish('strategy.created', { strategy, createdBy: user.name });
+    return c.json(strategy, 201);
+  });
 
   app.post('/:id/run', async (c) => {
     const user = requireUser(c.req.header('authorization'));
