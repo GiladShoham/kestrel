@@ -14,4 +14,4 @@ import { DashboardPage } from '@kestrel/pages/dashboard';
 <Route path="/" element={<DashboardPage />} />;
 ```
 
-Selecting an instrument in the watchlist puts it in the order ticket. Limits are read only here. They change on the risk page.
+Selecting an instrument in the watchlist puts it in the order ticket. The orders card can cancel all working orders at once. Limits are read only here. They change on the risk page.

@@ -9,6 +9,7 @@ import type { OrdersStore } from '@kestrel/data/orders-store';
 import { estimateFee } from '@kestrel/engine/fees';
 import type { EventBus } from '@kestrel/lib/event-bus';
 import { createServiceApp } from '@kestrel/lib/service-host';
+import { createBulkOrders } from '@kestrel/services/bulk-orders';
 import type { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import { fillOrder } from './fill-order';
@@ -91,6 +92,8 @@ export function createOrdersService({ store, marketData, risk, bus }: OrdersServ
     if (!isWorking(order)) throw new HTTPException(409, { message: `The order is already ${order.status}` });
     return c.json(cancel(order));
   });
+
+  app.route('/bulk', createBulkOrders({ store, bus }));
 
   app.post('/events', async (c) => {
     assertCan(requireUser(c.req.header('authorization')), 'events:deliver');

@@ -10,6 +10,9 @@ export interface OrdersState {
   /** Newest first. */
   orders: Order[];
   cancel: (order: Order) => void;
+  /** Cancels every working order on the desk. */
+  cancelAll: () => void;
+  isCancellingAll: boolean;
   /** Why the last cancel failed. */
   error?: string;
 }
@@ -35,7 +38,17 @@ export function useOrders(): OrdersState {
     mutationFn: (order: Order) => client.cancel(order.id),
     onSettled: () => queryClient.invalidateQueries({ queryKey: ordersKey }),
   });
-  return { orders: data, cancel: cancel.mutate, error: cancel.error?.message };
+  const cancelAll = useMutation({
+    mutationFn: () => client.cancelAll(),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ordersKey }),
+  });
+  return {
+    orders: data,
+    cancel: cancel.mutate,
+    cancelAll: cancelAll.mutate,
+    isCancellingAll: cancelAll.isPending,
+    error: (cancel.error ?? cancelAll.error)?.message,
+  };
 }
 
 /** State of an order ticket: the draft, its live estimate and sending it. */

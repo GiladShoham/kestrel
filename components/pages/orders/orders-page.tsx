@@ -7,6 +7,7 @@ import { useSession } from '@kestrel/hooks/use-session';
 import { useStrategies } from '@kestrel/hooks/use-strategies';
 import { Card } from '@kestrel/ui/card';
 import { SelectField } from '@kestrel/ui/field';
+import { CancelOrders } from '@kestrel/widgets/cancel-orders';
 import { OrderBlotter } from '@kestrel/widgets/order-blotter';
 import { OrderTicket } from '@kestrel/widgets/order-ticket';
 import styles from './orders-page.module.css';
@@ -22,7 +23,7 @@ const filters: { value: string; label: string; emptyText: string; matches: (orde
 export function OrdersPage() {
   const [filterValue, setFilterValue] = useState('all');
   const quotes = useQuotes();
-  const { orders, cancel, error } = useOrders();
+  const { orders, cancel, cancelAll, isCancellingAll, error } = useOrders();
   const { draft, setDraft, submit, ...ticket } = useOrderTicket('ORCA');
   const { killSwitch } = useRisk();
   const { strategies } = useStrategies();
@@ -36,12 +37,17 @@ export function OrdersPage() {
         title="Orders today"
         isFlush
         actions={
-          <SelectField label="Show" isLabelHidden value={filterValue} options={filters} onChange={setFilterValue} />
+          <div className={styles.actions}>
+            {!reasonAgainst('order:cancel') && (
+              <CancelOrders orders={orders} onConfirm={cancelAll} isBusy={isCancellingAll} />
+            )}
+            <SelectField label="Show" isLabelHidden value={filterValue} options={filters} onChange={setFilterValue} />
+          </div>
         }
       >
         {error && (
           <p className={styles.error} role="alert">
-            The order was not cancelled: {error}
+            Not cancelled: {error}
           </p>
         )}
         <OrderBlotter
