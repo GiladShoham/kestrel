@@ -13,7 +13,7 @@ export interface WatchlistProps {
   onSelect: (symbol: string) => void;
 }
 
-/** Live prices of every instrument. Selecting one hands its symbol to the page. */
+/** Live prices of every instrument, in alphabetical order unless someone sorts them. Selecting one hands its symbol to the page. */
 export function Watchlist({ quotes, history, selectedSymbol, onSelect }: WatchlistProps) {
   const columns: DataTableColumn<Quote>[] = [
     {
@@ -62,6 +62,7 @@ export function Watchlist({ quotes, history, selectedSymbol, onSelect }: Watchli
       columns={columns}
       rows={quotes}
       getRowKey={(quote) => quote.symbol}
+      defaultSort={{ columnId: 'symbol', direction: 'ascending' }}
       selectedKey={selectedSymbol}
       onSelectRow={(quote) => onSelect(quote.symbol)}
       emptyText="Waiting for the first quotes"
