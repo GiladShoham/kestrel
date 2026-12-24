@@ -1,0 +1,12 @@
+import { fileURLToPath } from 'node:url';
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vitest/config';
+
+export default defineConfig({
+  plugins: [react()],
+  resolve: { alias: { '@kestrel': fileURLToPath(new URL('./components', import.meta.url)) } },
+  test: {
+    include: ['components/**/*.spec.{ts,tsx}'],
+    setupFiles: ['./vitest.setup.ts'],
+  },
+});

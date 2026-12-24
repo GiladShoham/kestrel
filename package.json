@@ -1,0 +1,48 @@
+{
+  "name": "kestrel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "In-house algorithmic trading desk",
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "concurrently --kill-others --prefix-colors auto \"pnpm:service:*\" \"pnpm:web\"",
+    "web": "vite",
+    "service:market-data": "tsx components/services/market-data/main.ts",
+    "service:risk": "tsx components/services/risk/main.ts",
+    "service:orders": "tsx components/services/orders/main.ts",
+    "service:portfolio": "tsx components/services/portfolio/main.ts",
+    "service:strategies": "tsx components/services/strategies/main.ts",
+    "service:notifications": "tsx components/services/notifications/main.ts",
+    "service:gateway": "tsx components/services/gateway/main.ts",
+    "build": "vite build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@hono/node-server": "^2.1.13",
+    "@tanstack/react-query": "^5.108.9",
+    "hono": "^5.0.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.5"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "concurrently": "^10.1.0",
+    "jsdom": "^31.3.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}
