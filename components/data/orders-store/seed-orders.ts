@@ -20,7 +20,7 @@ const morning: SeedOrder[] = [
   { minutesAgo: 188, symbol: 'NIMB', side: 'buy', quantity: 150, limitPrice: 250.5, fills: [{ quantity: 150, price: 250.46, fee: 0.53 }] },
   { minutesAgo: 170, symbol: 'TARN', side: 'buy', quantity: 600, strategyId: 'tarn-fade', fills: [{ quantity: 600, price: 60.65, fee: 2.1 }] },
   { minutesAgo: 152, symbol: 'NIMB', side: 'sell', quantity: 150, limitPrice: 252.5, status: 'cancelled' },
-  { minutesAgo: 150, symbol: 'BRDX', side: 'buy', quantity: 200, strategyId: 'index-drift', fills: [{ quantity: 200, price: 418.77, fee: 0.7 }] },
+  { minutesAgo: 150, symbol: 'BRDX', side: 'buy', quantity: 150, strategyId: 'index-drift', fills: [{ quantity: 150, price: 418.77, fee: 0.53 }] },
   { minutesAgo: 130, symbol: 'KORE', side: 'sell', quantity: 1000, fills: [{ quantity: 1000, price: 28.95, fee: 4.3 }] },
   { minutesAgo: 112, symbol: 'VELA', side: 'buy', quantity: 500, strategyId: 'vela-fade', fills: [{ quantity: 500, price: 92.85, fee: 1.75 }] },
   { minutesAgo: 110, symbol: 'ORCA', side: 'buy', quantity: 600, strategyId: 'orca-trend', fills: [{ quantity: 400, price: 180.5, fee: 1.4 }, { quantity: 200, price: 180.52, fee: 0.7 }] },

@@ -46,7 +46,7 @@ export function seedStrategies(): Strategy[] {
       symbol: 'BRDX',
       status: 'running',
       lookback: 90,
-      tradeSize: 200,
+      tradeSize: 150,
     },
     {
       id: 'tarn-fade',
