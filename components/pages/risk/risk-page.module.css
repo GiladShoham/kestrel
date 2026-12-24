@@ -1,0 +1,32 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(300px, 400px) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-3);
+}
+
+.details {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-3);
+}
+
+.note,
+.error {
+  margin-top: var(--space-4);
+}
+
+.note {
+  color: var(--text-muted);
+  font-size: var(--text-s);
+}
+
+.error {
+  color: var(--down-text);
+}
+
+@media (max-width: 860px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

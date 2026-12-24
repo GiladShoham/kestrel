@@ -1,0 +1,21 @@
+.page {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.summary {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-5);
+  padding: 0 var(--space-1);
+}
+
+.error {
+  color: var(--down-text);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(320px, 30%), 1fr));
+  gap: var(--space-3);
+}
