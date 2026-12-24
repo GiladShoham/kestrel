@@ -1,0 +1,19 @@
+.panel {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-2) var(--space-5);
+}
+
+.headline {
+  min-width: 150px;
+  font-size: var(--text-xxl);
+  font-weight: 650;
+  font-stretch: 112%;
+  line-height: 1.05;
+}

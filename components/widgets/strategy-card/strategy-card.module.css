@@ -1,0 +1,40 @@
+.description,
+.label {
+  color: var(--text-muted);
+}
+
+.label {
+  font-size: var(--text-s);
+}
+
+.result {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-5);
+  margin: var(--space-3) 0;
+}
+
+.pnl {
+  min-width: 92px;
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 3px;
+  margin-bottom: var(--space-3);
+}
+
+.facts dt {
+  color: var(--text-muted);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}

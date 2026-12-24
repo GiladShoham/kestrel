@@ -1,0 +1,24 @@
+.feed {
+  max-height: 300px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  padding: 6px var(--space-3);
+  border-top: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: var(--text-s);
+}
+
+.empty {
+  padding: var(--space-1) var(--space-3) var(--space-4);
+  color: var(--text-muted);
+}

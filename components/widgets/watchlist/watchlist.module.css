@@ -1,0 +1,17 @@
+.instrument {
+  display: grid;
+  padding: 2px 0;
+  line-height: 1.25;
+}
+
+.name {
+  max-width: 112px;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--text-s);
+  text-overflow: ellipsis;
+}
+
+.session {
+  width: 56px;
+}

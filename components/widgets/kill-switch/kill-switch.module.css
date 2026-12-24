@@ -1,0 +1,17 @@
+.guard {
+  display: inline-block;
+  padding: 3px;
+  background: var(--hazard);
+  border-radius: 6px;
+}
+
+.form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
