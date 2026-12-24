@@ -26,8 +26,8 @@ export function RiskPanel({ usage, onLimitChange }: RiskPanelProps) {
         <li key={limit.id} className={styles.item}>
           <Meter
             label={limit.label}
-            value={utilisation}
-            valueText={`${formatPercent(utilisation, { digits: 0 })}${levels[level].words}`}
+            value={utilisation / 100}
+            valueText={`${formatPercent(utilisation / 100, { digits: 0 })}${levels[level].words}`}
             level={levels[level].meter}
           />
           <p className={styles.amounts}>

@@ -16,7 +16,7 @@ export interface LimitUsage {
   limit: RiskLimit;
   /** Dollars used. */
   used: number;
-  /** `used` as a fraction of the maximum. Goes above 1 when breached. */
+  /** `used` as a percentage of the maximum: 84 is 84%. Goes above 100 when breached. */
   utilisation: number;
   level: LimitUsageLevel;
 }

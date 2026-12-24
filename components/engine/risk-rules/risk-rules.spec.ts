@@ -83,6 +83,11 @@ describe('measureUsage', () => {
     ]);
   });
 
+  it('reports utilisation in percent', () => {
+    const usage = measureUsage(limits, portfolio(-1700, -600), 200);
+    expect(usage.map(({ utilisation }) => Math.round(utilisation))).toEqual([20, 85, 57, 120]);
+  });
+
   it('counts a profit as no loss', () => {
     expect(measureUsage(limits, portfolio(0, 900), 0).at(-1)?.used).toBe(0);
   });

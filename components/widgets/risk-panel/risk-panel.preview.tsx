@@ -4,9 +4,9 @@ import type { LimitUsage } from '@kestrel/contracts/risk';
 import { RiskPanel } from './index';
 
 const usage: LimitUsage[] = [
-  { limit: { id: 'order-value', label: 'Order value', maximum: 150_000 }, used: 72_648, utilisation: 0.48, level: 'ok' },
-  { limit: { id: 'gross-exposure', label: 'Gross exposure', maximum: 500_000 }, used: 447_000, utilisation: 0.89, level: 'warning' },
-  { limit: { id: 'daily-loss', label: 'Daily loss', maximum: 10_000 }, used: 11_300, utilisation: 1.13, level: 'breached' },
+  { limit: { id: 'order-value', label: 'Order value', maximum: 150_000 }, used: 72_648, utilisation: 48, level: 'ok' },
+  { limit: { id: 'gross-exposure', label: 'Gross exposure', maximum: 500_000 }, used: 447_000, utilisation: 89, level: 'warning' },
+  { limit: { id: 'daily-loss', label: 'Daily loss', maximum: 10_000 }, used: 11_300, utilisation: 113, level: 'breached' },
 ];
 
 export function ReadOnly() {
@@ -27,7 +27,7 @@ export function Editable() {
           setCurrent(
             current.map((entry) =>
               entry.limit.id === id
-                ? { ...entry, limit: { ...entry.limit, maximum }, utilisation: entry.used / maximum }
+                ? { ...entry, limit: { ...entry.limit, maximum }, utilisation: (entry.used / maximum) * 100 }
                 : entry,
             ),
           )
