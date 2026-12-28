@@ -2,6 +2,8 @@
 
 The trading desk of our own book. Automated strategies trade the firm's money, and the people on the desk watch them, step in with manual orders and keep the risk inside its limits. There are no outside customers.
 
+The name comes from the kestrel, a small falcon which can hover in one spot against the wind, watching the ground, and dive when it sees its chance. That is the job of the desk: watch the market closely, and act at the right moment.
+
 On the desk you can:
 
 - watch live quotes, positions and P&L
