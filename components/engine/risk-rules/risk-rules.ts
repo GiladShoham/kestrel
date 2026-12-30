@@ -18,7 +18,9 @@ export interface DeskRisk {
   portfolio: PortfolioSummary;
 }
 
-const warningUtilisation = 0.8;
+/** Percentages of a limit where its level changes. */
+const warningUtilisation = 80;
+const breachedUtilisation = 100;
 
 /**
  * Checks an order against the kill switch and every limit, as if it had filled at `price`.
@@ -53,7 +55,7 @@ export function checkOrder(draft: OrderDraft, price: number, { killSwitch, limit
   );
 }
 
-/** Measures how much of each limit the desk is using. `largestOrder` is the biggest order value seen today. */
+/** Measures how much of each limit the desk is using, in percent. `largestOrder` is the biggest order value seen today. */
 export function measureUsage(limits: RiskLimit[], portfolio: PortfolioSummary, largestOrder: number): LimitUsage[] {
   const symbols = new Set(portfolio.positions.map((position) => position.symbol));
   const used: Record<RiskLimitId, number> = {
@@ -64,7 +66,7 @@ export function measureUsage(limits: RiskLimit[], portfolio: PortfolioSummary, l
   };
 
   return limits.map((limit) => {
-    const utilisation = used[limit.id] / limit.maximum;
+    const utilisation = (used[limit.id] / limit.maximum) * 100;
     return { limit, used: used[limit.id], utilisation, level: levelOf(utilisation) };
   });
 }
@@ -84,6 +86,6 @@ function lossOf(portfolio: PortfolioSummary): number {
 }
 
 function levelOf(utilisation: number): LimitUsageLevel {
-  if (utilisation >= 1) return 'breached';
+  if (utilisation >= breachedUtilisation) return 'breached';
   return utilisation >= warningUtilisation ? 'warning' : 'ok';
 }

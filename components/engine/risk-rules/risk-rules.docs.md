@@ -22,4 +22,4 @@ measureUsage(limits, portfolio, largestOrder);
 - `position-value`, `gross-exposure` and `daily-loss` apply to orders that open or grow a position. An order that only reduces one passes, so the desk can always get out.
 - An order may use a limit fully. It is refused once it goes over.
 
-Usage turns to `warning` at 80% of a limit and `breached` at 100%.
+`measureUsage` reports `utilisation` in percent. Usage turns to `warning` at 80% of a limit and `breached` at 100%.

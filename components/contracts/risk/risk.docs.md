@@ -17,4 +17,4 @@ import type { RiskCheck, RiskStatus } from '@kestrel/contracts/risk';
 | `gross-exposure` | Too much in the market overall |
 | `daily-loss` | Losing more than the desk accepts in a day |
 
-`utilisation` is a fraction of the limit and passes 1 when the limit is breached.
+`utilisation` is a percentage of the limit, the unit the risk team reports in. 84 means 84% is used, and it passes 100 when the limit is breached.

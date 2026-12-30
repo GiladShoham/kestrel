@@ -21,6 +21,6 @@ Every change to a limit or to the kill switch is recorded in the audit log with 
 
 ## Events
 
-Publishes `risk.kill-switch-changed` on every change of the switch, and `risk.limit-breached` once each time a limit goes over. Limits are measured every three seconds.
+Publishes `risk.kill-switch-changed` on every change of the switch, and `risk.limit-usage-changed` each time a limit moves between ok, warning and breached. Limits are measured every three seconds.
 
 A breach does not trip the kill switch by itself. That decision stays with a person.
