@@ -1,5 +1,12 @@
 export type StrategyKind = 'momentum' | 'mean-reversion' | 'breakout';
 
+/** What people call each kind. */
+export const strategyKindNames: Record<StrategyKind, string> = {
+  momentum: 'Momentum',
+  'mean-reversion': 'Mean reversion',
+  breakout: 'Breakout',
+};
+
 export type StrategyStatus = 'running' | 'paused';
 
 /** An automated strategy trading one instrument for the desk. */
@@ -13,6 +20,34 @@ export interface Strategy {
   /** Number of prices the signal looks back on. */
   lookback: number;
   /** Shares held when the strategy is long or short. */
+  tradeSize: number;
+  /** The marketplace template it was cloned from, if any. */
+  templateId?: string;
+}
+
+/** How much a template swings compared with the others. */
+export type TemplateRisk = 'low' | 'medium' | 'high';
+
+/** A strategy anyone on the desk can start from. */
+export interface StrategyTemplate {
+  id: string;
+  name: string;
+  description: string;
+  kind: StrategyKind;
+  /** Suggested instrument. */
+  symbol: string;
+  lookback: number;
+  tradeSize: number;
+  risk: TemplateRisk;
+  /** ISO 8601 timestamp. */
+  publishedAt: string;
+}
+
+/** Settings for a strategy cloned from a template. */
+export interface CloneRequest {
+  name: string;
+  symbol: string;
+  lookback: number;
   tradeSize: number;
 }
 

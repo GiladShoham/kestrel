@@ -78,6 +78,27 @@
   outline-offset: -2px;
 }
 
+.kind::before {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border: 1.5px solid var(--accent-text);
+  content: '';
+}
+
+.kind[data-kind='momentum']::before {
+  background: var(--accent-text);
+}
+
+.kind[data-kind='mean-reversion']::before {
+  border-radius: 50%;
+}
+
+.kind[data-kind='breakout']::before {
+  transform: rotate(45deg) scale(0.85);
+}
+
 .empty {
   padding: var(--space-4) var(--space-3);
   color: var(--text-muted);

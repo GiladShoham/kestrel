@@ -24,6 +24,7 @@ export function createNotificationsService(bus: EventBus<DomainEvents>): Hono {
   follow('order.filled', descriptions['order.filled']);
   follow('order.cancelled', descriptions['order.cancelled']);
   follow('order.rejected', descriptions['order.rejected']);
+  follow('strategy.created', descriptions['strategy.created']);
   follow('strategy.status-changed', descriptions['strategy.status-changed']);
   follow('risk.kill-switch-changed', descriptions['risk.kill-switch-changed']);
   follow('risk.limit-breached', descriptions['risk.limit-breached']);

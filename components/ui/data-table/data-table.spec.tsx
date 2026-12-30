@@ -2,7 +2,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
-import { DataTable, type DataTableColumn, type DataTableProps } from './index';
+import { DataTable, strategyKindColumn, type DataTableColumn, type DataTableProps } from './index';
 
 type Row = { name: string; size: number };
 const rows: Row[] = [
@@ -39,6 +39,12 @@ it('selects rows with the mouse and the keyboard', async () => {
   screen.getAllByRole('row')[1]?.focus();
   await userEvent.keyboard('{Enter}');
   expect(onSelectRow.mock.calls.map(([row]) => row.name)).toEqual(['c', 'b']);
+});
+
+it('names the kind of a strategy', () => {
+  const kinds = { a: 'momentum', b: 'mean-reversion', c: 'breakout' } as const;
+  show({ columns: [strategyKindColumn((row) => kinds[row.name as 'a' | 'b' | 'c'])] });
+  expect(screen.getAllByRole('cell').map((cell) => cell.textContent)).toEqual(['Mean reversion', 'Breakout', 'Momentum']);
 });
 
 it('explains an empty table', () => {

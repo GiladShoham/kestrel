@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import type { BacktestRequest, StrategyKind } from '@kestrel/contracts/strategies';
+import { strategyKindNames, type BacktestRequest, type StrategyKind } from '@kestrel/contracts/strategies';
 import { Button } from '@kestrel/ui/button';
 import { SelectField, TextField } from '@kestrel/ui/field';
 import styles from './backtest-form.module.css';
@@ -16,9 +16,9 @@ export interface BacktestFormProps {
 }
 
 const kinds: { value: StrategyKind; label: string; idea: string }[] = [
-  { value: 'momentum', label: 'Momentum', idea: 'Holds in the direction of the recent trend.' },
-  { value: 'mean-reversion', label: 'Mean reversion', idea: 'Trades against moves far from the recent average.' },
-  { value: 'breakout', label: 'Breakout', idea: 'Joins a move out of the recent range.' },
+  { value: 'momentum', label: strategyKindNames.momentum, idea: 'Holds in the direction of the recent trend.' },
+  { value: 'mean-reversion', label: strategyKindNames['mean-reversion'], idea: 'Trades against moves far from the recent average.' },
+  { value: 'breakout', label: strategyKindNames.breakout, idea: 'Joins a move out of the recent range.' },
 ];
 
 /** Settings for a backtest. */

@@ -1,4 +1,4 @@
-import type { BacktestReport, BacktestRequest } from '@kestrel/contracts/strategies';
+import { strategyKindNames, type BacktestReport, type BacktestRequest } from '@kestrel/contracts/strategies';
 import { useQuotes } from '@kestrel/hooks/use-quotes';
 import { useSession } from '@kestrel/hooks/use-session';
 import { useBacktest } from '@kestrel/hooks/use-strategies';
@@ -44,8 +44,6 @@ export function BacktestPage() {
   );
 }
 
-const kindNames = { momentum: 'Momentum', 'mean-reversion': 'Mean reversion', breakout: 'Breakout' };
-
 function describe({ request }: BacktestReport): string {
-  return `${kindNames[request.kind]} on ${request.symbol}, ${request.lookback} days, ${request.tradeSize} shares`;
+  return `${strategyKindNames[request.kind]} on ${request.symbol}, ${request.lookback} days, ${request.tradeSize} shares`;
 }

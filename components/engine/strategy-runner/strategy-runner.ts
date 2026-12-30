@@ -1,19 +1,28 @@
 import type { OrderDraft } from '@kestrel/contracts/orders';
-import type { Strategy } from '@kestrel/contracts/strategies';
+import type { Strategy, StrategyKind } from '@kestrel/contracts/strategies';
+import { defaultLookback } from '@kestrel/engine/strategy-templates';
 import { simpleMovingAverage, zScore } from '@kestrel/lib/indicators';
 
 /** The position a strategy wants now. `hold` keeps whatever it has. */
 export type Signal = 'long' | 'short' | 'flat' | 'hold';
 
-export type SignalSettings = Pick<Strategy, 'kind' | 'lookback'>;
+export type SignalSettings = Pick<Strategy, 'kind'> & {
+  /** Defaults to the usual lookback of the kind. */
+  lookback?: number;
+};
 
 /** How far apart the averages must be before momentum takes a side. */
 const trendThreshold = 0.0005;
 const stretchedScore = 2;
 const settledScore = 0.5;
 
+/** Shortest lookback that gives a signal of this kind enough prices to compare. */
+export function minimumLookback(kind: StrategyKind): number {
+  return kind === 'momentum' ? 8 : 5;
+}
+
 /** Reads the signal of a strategy from past prices, oldest first. Holds until there are enough prices. */
-export function readSignal({ kind, lookback }: SignalSettings, prices: number[]): Signal {
+export function readSignal({ kind, lookback = defaultLookback(kind) }: SignalSettings, prices: number[]): Signal {
   if (prices.length <= lookback) return 'hold';
   switch (kind) {
     case 'momentum':

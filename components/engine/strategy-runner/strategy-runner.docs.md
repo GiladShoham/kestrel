@@ -22,3 +22,5 @@ const draft = orderForSignal(strategy, signal, 100); // buys the missing shares,
 | `breakout` | Above the recent range | Below the recent range | Never |
 
 Anything in between is `hold`: keep the current position. The fast average covers a quarter of the lookback.
+
+Without a `lookback`, `readSignal` uses the default of the kind from `engine/strategy-templates`. `minimumLookback(kind)` is the shortest one worth using.

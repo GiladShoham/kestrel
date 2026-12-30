@@ -99,6 +99,25 @@ it('still closes positions near the limit, without opening the other side', asyn
   expect(place).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ side: 'buy', quantity: 300 }));
 });
 
+it('clones a template into a paused strategy, with permission', async () => {
+  const { app, post, store, bus } = setUp();
+  const onCreated = vi.fn();
+  bus.subscribe('strategy.created', onCreated);
+  expect(await (await app.request('/templates')).json()).toHaveLength(6);
+  const request = { name: 'My trend', symbol: 'ORCA', lookback: 40, tradeSize: 50 };
+
+  expect((await post('/templates/steady-trend/clone', request, 'viewer')).status).toBe(403);
+  expect((await post('/templates/nope/clone', request)).status).toBe(404);
+  expect((await post('/templates/steady-trend/clone', { ...request, name: ' ' })).status).toBe(400);
+  expect(store.list()).toHaveLength(1);
+
+  const response = await post('/templates/steady-trend/clone', request);
+  expect(response.status).toBe(201);
+  expect(await response.json()).toMatchObject({ ...request, status: 'paused', templateId: 'steady-trend' });
+  expect(store.list()).toHaveLength(2);
+  expect(onCreated).toHaveBeenCalledWith(expect.objectContaining({ createdBy: 'Maya' }));
+});
+
 it('runs backtests and explains bad requests', async () => {
   const { post } = setUp();
   const request = { kind: 'momentum', symbol: 'ORCA', lookback: 20, tradeSize: 10 };

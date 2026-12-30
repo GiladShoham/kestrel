@@ -1,4 +1,4 @@
-import type { Strategy } from '@kestrel/contracts/strategies';
+import { strategyKindNames, type Strategy } from '@kestrel/contracts/strategies';
 import { formatMoney, formatQuantity } from '@kestrel/lib/money';
 import { Badge } from '@kestrel/ui/badge';
 import { Button } from '@kestrel/ui/button';
@@ -21,12 +21,6 @@ export interface StrategyCardProps {
   /** Disables the controls and says why. */
   blockedReason?: string;
 }
-
-const kinds: Record<Strategy['kind'], string> = {
-  momentum: 'Momentum',
-  'mean-reversion': 'Mean reversion',
-  breakout: 'Breakout',
-};
 
 /** One strategy: what it does, how it is doing today, and the control to run or pause it. */
 export function StrategyCard({
@@ -61,10 +55,12 @@ export function StrategyCard({
         <dd>{strategy.symbol}</dd>
         <dt>Signal</dt>
         <dd>
-          {kinds[strategy.kind]} over {strategy.lookback} minutes
+          {strategyKindNames[strategy.kind]} over {strategy.lookback} minutes
         </dd>
         <dt>Holding</dt>
         <dd>{describeHolding(heldQuantity)}</dd>
+        <dt>Origin</dt>
+        <dd>{strategy.templateId ? 'Marketplace template' : 'Built in house'}</dd>
       </dl>
       <div className={styles.controls}>
         <Button

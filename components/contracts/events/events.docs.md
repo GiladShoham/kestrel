@@ -21,6 +21,7 @@ const bus = createEventBus<DomainEvents>();
 | `order.filled` | orders | portfolio, notifications |
 | `order.cancelled` | orders | notifications |
 | `order.rejected` | orders | notifications |
+| `strategy.created` | strategies | notifications |
 | `strategy.status-changed` | strategies | notifications |
 | `risk.kill-switch-changed` | risk | orders, strategies, notifications |
 | `risk.limit-breached` | risk | notifications |

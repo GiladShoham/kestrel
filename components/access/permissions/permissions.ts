@@ -5,13 +5,21 @@ export type Action =
   | 'order:place'
   | 'order:cancel'
   | 'strategy:control'
+  | 'strategy:create'
   | 'backtest:run'
   | 'kill-switch:trip'
   | 'kill-switch:reset'
   | 'risk:edit-limits'
   | 'events:deliver';
 
-const trading: Action[] = ['order:place', 'order:cancel', 'strategy:control', 'backtest:run', 'kill-switch:trip'];
+const trading: Action[] = [
+  'order:place',
+  'order:cancel',
+  'strategy:control',
+  'strategy:create',
+  'backtest:run',
+  'kill-switch:trip',
+];
 const riskControl: Action[] = ['kill-switch:trip', 'kill-switch:reset', 'risk:edit-limits', 'backtest:run'];
 
 const allowed: Record<Role, ReadonlySet<Action>> = {

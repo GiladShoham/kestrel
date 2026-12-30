@@ -18,4 +18,8 @@ import type { BacktestRequest, Strategy } from '@kestrel/contracts/strategies';
 | `mean-reversion` | Fade moves far from the recent average |
 | `breakout` | Join a move out of the recent range |
 
+`strategyKindNames` holds the name to show for each kind.
+
+A `StrategyTemplate` is a starting point in the marketplace. Cloning one with a `CloneRequest` gives a new `Strategy` that remembers its `templateId`.
+
 `totalReturn`, `maxDrawdown` and `winRate` are fractions, so 0.05 means 5%.

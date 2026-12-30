@@ -19,6 +19,7 @@ createRoot(root).render(<App />);
 | `/` | Dashboard |
 | `/orders` | Orders |
 | `/strategies` | Strategies |
+| `/marketplace` | Marketplace |
 | `/risk` | Risk |
 | `/backtest` | Backtest |
 
