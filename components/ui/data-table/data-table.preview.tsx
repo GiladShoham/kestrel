@@ -33,6 +33,10 @@ export function Sortable() {
   return <DataTable {...shared} rows={cities} />;
 }
 
+export function SortedFromTheStart() {
+  return <DataTable {...shared} rows={cities} defaultSort={{ columnId: 'name', direction: 'ascending' }} />;
+}
+
 export function Selectable() {
   const [selected, setSelected] = useState('Porto');
   return <DataTable {...shared} rows={cities} selectedKey={selected} onSelectRow={(city) => setSelected(city.name)} />;

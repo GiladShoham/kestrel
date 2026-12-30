@@ -32,6 +32,28 @@ it('cycles through descending, ascending and original order', async () => {
   expect(names()).toEqual(['b', 'c', 'a']);
 });
 
+it('opens with the default sort and lets people change it', async () => {
+  show({ defaultSort: { columnId: 'size', direction: 'ascending' } });
+  expect(names()).toEqual(['a', 'b', 'c']);
+  expect(screen.getByRole('columnheader', { name: 'Size' }).getAttribute('aria-sort')).toBe('ascending');
+  await userEvent.click(screen.getByRole('button', { name: 'Size' }));
+  expect(names()).toEqual(['c', 'b', 'a']);
+});
+
+it('goes back to the default sort after another column', async () => {
+  show({
+    columns: columns.map((column) => ({ ...column, sortBy: column.sortBy ?? ((row) => row.name) })),
+    defaultSort: { columnId: 'size', direction: 'ascending' },
+  });
+  const sortByName = () => userEvent.click(screen.getByRole('button', { name: 'Name' }));
+  await sortByName();
+  expect(names()).toEqual(['c', 'b', 'a']);
+  await sortByName();
+  await sortByName();
+  expect(screen.getByRole('columnheader', { name: 'Size' }).getAttribute('aria-sort')).toBe('ascending');
+  expect(names()).toEqual(['a', 'b', 'c']);
+});
+
 it('selects rows with the mouse and the keyboard', async () => {
   const onSelectRow = vi.fn();
   show({ onSelectRow });
