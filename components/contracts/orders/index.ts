@@ -6,5 +6,6 @@ export type {
   OrderSide,
   OrderStatus,
   OrderType,
+  Venue,
 } from './orders';
-export { isWorking } from './orders';
+export { defaultVenue, isWorking } from './orders';

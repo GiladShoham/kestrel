@@ -16,6 +16,10 @@ Port 4713. The only owner of `data/orders-store`.
 | `POST /:id/cancel` | `order:cancel` | Cancels a working order, 409 when it is already done |
 | `POST /events` | `events:deliver` | Receives domain events from other services |
 
+Endpoints for many orders at once are in `services/bulk-orders`, mounted here under `/bulk`.
+
+Orders name a `venue`, `exchange` or `dark-pool`, which decides the fee. Without one they go to the exchange.
+
 ## Life of an order
 
 1. The draft is validated and priced at the current quote.

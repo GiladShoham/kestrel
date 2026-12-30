@@ -80,7 +80,16 @@ it('refuses viewers, strangers and bad drafts', async () => {
   expect((await post('/', { ...draft, quantity: 1.5 })).status).toBe(400);
   expect((await post('/', { ...draft, type: 'limit' })).status).toBe(400);
   expect((await post('/', { ...draft, symbol: 'NOPE' })).status).toBe(400);
+  expect((await post('/', { ...draft, venue: 'moon' })).status).toBe(400);
   expect(store.list()).toEqual([]);
+});
+
+it('charges the fee of the venue', async () => {
+  const { app, post } = setUp();
+  const estimate = await app.request('/estimate?symbol=ORCA&side=sell&type=market&quantity=1000&venue=dark-pool');
+  expect(await estimate.json()).toMatchObject({ fee: 1 });
+  const order = await post('/', { ...draft, side: 'sell', quantity: 300, venue: 'dark-pool' });
+  expect(await order.json()).toMatchObject({ venue: 'dark-pool', fills: [{ fee: 0.35 }] });
 });
 
 it('cancels a working order once', async () => {

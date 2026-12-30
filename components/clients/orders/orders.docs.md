@@ -14,4 +14,6 @@ const order = await orders.place({ symbol: 'ORCA', side: 'buy', type: 'market', 
 if (order.status === 'rejected') console.log(order.rejectReason);
 ```
 
+`cancelAll()` cancels every working order on the desk. `cancelAll('ORCA')` only those in one instrument.
+
 A risk rejection is a normal answer, not an error. Errors mean the request itself was wrong or not allowed.

@@ -80,6 +80,30 @@
   text-align: end;
 }
 
+.total {
+  font-weight: 600;
+}
+
+.pending {
+  color: var(--text-muted);
+}
+
+.recentTitle {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-s);
+  font-weight: 600;
+}
+
+.recent {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  color: var(--text-muted);
+  list-style: none;
+  white-space: pre;
+}
+
 .result {
   min-height: 1.45em;
 }
