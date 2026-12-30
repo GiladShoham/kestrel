@@ -4,11 +4,12 @@ import type { MarketDataClient } from '@kestrel/clients/market-data';
 import type { RiskClient } from '@kestrel/clients/risk';
 import type { DomainEvents } from '@kestrel/contracts/events';
 import type { Quote } from '@kestrel/contracts/market-data';
-import { isWorking, type Order, type OrderDraft, type OrderEstimate } from '@kestrel/contracts/orders';
+import { defaultVenue, isWorking, type Order, type OrderDraft, type OrderEstimate } from '@kestrel/contracts/orders';
 import type { OrdersStore } from '@kestrel/data/orders-store';
 import { estimateFee } from '@kestrel/engine/fees';
 import type { EventBus } from '@kestrel/lib/event-bus';
 import { createServiceApp } from '@kestrel/lib/service-host';
+import { createBulkOrders } from '@kestrel/services/bulk-orders';
 import type { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import { fillOrder } from './fill-order';
@@ -56,11 +57,9 @@ export function createOrdersService({ store, marketData, risk, bus }: OrdersServ
   app.get('/estimate', async (c) => {
     const draft = parseOrderDraft(c.req.query());
     const price = expectedPrice(draft, await quoteFor(draft.symbol));
-    const estimate: OrderEstimate = {
-      price,
-      notional: price * draft.quantity,
-      fee: estimateFee({ ...draft, price }),
-    };
+    const notional = price * draft.quantity;
+    const { side, quantity, venue = defaultVenue } = draft;
+    const estimate: OrderEstimate = { price, notional, fee: estimateFee({ side, quantity, notional, venue }) };
     return c.json(estimate);
   });
 
@@ -93,6 +92,8 @@ export function createOrdersService({ store, marketData, risk, bus }: OrdersServ
     if (!isWorking(order)) throw new HTTPException(409, { message: `The order is already ${order.status}` });
     return c.json(cancel(order));
   });
+
+  app.route('/bulk', createBulkOrders({ store, bus }));
 
   app.post('/events', async (c) => {
     assertCan(requireUser(c.req.header('authorization')), 'events:deliver');

@@ -2,6 +2,12 @@ export type OrderSide = 'buy' | 'sell';
 
 export type OrderType = 'market' | 'limit';
 
+/** Where an order trades. A dark pool charges less commission and no exchange fee. */
+export type Venue = 'exchange' | 'dark-pool';
+
+/** Venue of an order that does not name one. */
+export const defaultVenue: Venue = 'exchange';
+
 export type OrderStatus = 'open' | 'partially-filled' | 'filled' | 'cancelled' | 'rejected';
 
 /** What a person or a strategy asks for, before the desk accepts it. */
@@ -13,6 +19,8 @@ export interface OrderDraft {
   quantity: number;
   /** Required for limit orders, ignored for market orders. */
   limitPrice?: number;
+  /** Defaults to the exchange. */
+  venue?: Venue;
   /** Set when a strategy sent the order, absent for manual orders. */
   strategyId?: string;
 }

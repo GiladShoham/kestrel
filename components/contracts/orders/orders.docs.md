@@ -14,6 +14,10 @@ import { isWorking, type Order, type OrderDraft } from '@kestrel/contracts/order
 const draft: OrderDraft = { symbol: 'ORCA', side: 'buy', type: 'limit', quantity: 200, limitPrice: 182.4 };
 ```
 
+## Venues
+
+`venue` is where the order trades: `exchange` or `dark-pool`. A draft without one goes to the exchange, which is also where strategies trade.
+
 ## Lifecycle
 
 | Status | Meaning |

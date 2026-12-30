@@ -6,17 +6,17 @@ labels: engine, orders
 
 # Fees
 
-One fee schedule for estimates, real fills and backtests, so the three always agree.
+One place for fees, used by estimates, real fills and backtests.
 
 ```ts
 import { estimateFee } from '@kestrel/engine/fees';
 
-estimateFee({ side: 'buy', quantity: 1000, price: 50 }); // 3.5
+estimateFee({ side: 'buy', quantity: 1000, notional: 50_000, venue: 'exchange' }); // 3.5
 ```
 
-| Part | Rate |
-| --- | --- |
-| Commission | $0.0035 per share, at least $0.35, at most 1% of the trade |
-| Exchange fee | 0.00278% of the trade, sells only |
+| Part | Exchange | Dark pool |
+| --- | --- | --- |
+| Commission per share | $0.0035 | $0.0010 |
+| Exchange fee, sells only | 0.00278% of the trade | None |
 
-The result is in dollars, rounded to cents.
+At both venues the commission is at least $0.35 and at most 1% of the trade. The result is in dollars, rounded to cents.

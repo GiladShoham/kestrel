@@ -7,6 +7,7 @@ import { useSession } from '@kestrel/hooks/use-session';
 import { useStrategies } from '@kestrel/hooks/use-strategies';
 import { Card } from '@kestrel/ui/card';
 import { ActivityFeed } from '@kestrel/widgets/activity-feed';
+import { CancelOrders } from '@kestrel/widgets/cancel-orders';
 import { OrderBlotter } from '@kestrel/widgets/order-blotter';
 import { OrderTicket } from '@kestrel/widgets/order-ticket';
 import { PnlChart } from '@kestrel/widgets/pnl-chart';
@@ -22,7 +23,7 @@ export function DashboardPage() {
   const quotes = useQuotes();
   const history = usePriceHistory(quotes.map(({ symbol }) => symbol));
   const { summary = emptySummary, pnlHistory } = usePositions();
-  const { orders, cancel } = useOrders();
+  const { orders, cancel, cancelAll, isCancellingAll } = useOrders();
   const { draft, setDraft, submit, ...ticket } = useOrderTicket('ORCA');
   const { killSwitch, usage } = useRisk();
   const { strategies } = useStrategies();
@@ -53,7 +54,15 @@ export function DashboardPage() {
         <Card title="Positions" isFlush>
           <PositionsTable positions={summary.positions} strategyNames={strategyNames} />
         </Card>
-        <Card title="Orders" isFlush>
+        <Card
+          title="Orders"
+          isFlush
+          actions={
+            !reasonAgainst('order:cancel') && (
+              <CancelOrders orders={orders} onConfirm={cancelAll} isBusy={isCancellingAll} />
+            )
+          }
+        >
           <OrderBlotter
             orders={orders}
             strategyNames={strategyNames}

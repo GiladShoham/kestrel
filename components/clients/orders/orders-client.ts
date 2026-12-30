@@ -7,6 +7,8 @@ export interface OrdersClient {
   /** Places an order. Check the status of the result: an order that breaks a risk limit comes back `rejected`. */
   place(draft: OrderDraft): Promise<Order>;
   cancel(orderId: string): Promise<Order>;
+  /** Cancels every working order, or only those in one instrument. Returns the cancelled orders. */
+  cancelAll(symbol?: string): Promise<Order[]>;
   /** Price and fee a draft would get now. Places nothing. */
   estimate(draft: OrderDraft): Promise<OrderEstimate>;
 }
@@ -18,6 +20,7 @@ export function createOrdersClient(options: ClientOptions): OrdersClient {
     list: () => http.get('/'),
     place: (draft) => http.post('/', draft),
     cancel: (orderId) => http.post(`/${orderId}/cancel`),
+    cancelAll: (symbol) => http.post('/bulk/cancel-all', { symbol }),
     estimate: (draft) => http.get('/estimate', { ...draft }),
   };
 }

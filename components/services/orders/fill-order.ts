@@ -1,6 +1,6 @@
 import type { OrderFilledEvent } from '@kestrel/contracts/events';
 import type { Quote } from '@kestrel/contracts/market-data';
-import type { Fill, Order } from '@kestrel/contracts/orders';
+import { defaultVenue, type Fill, type Order } from '@kestrel/contracts/orders';
 import { estimateFee } from '@kestrel/engine/fees';
 import { matchOrder } from '@kestrel/engine/order-matcher';
 
@@ -16,7 +16,12 @@ export function fillOrder(order: Order, quote: Quote): OrderFilledEvent | null {
     symbol: order.symbol,
     side: order.side,
     strategyId: order.strategyId,
-    fee: estimateFee({ side: order.side, ...match }),
+    fee: estimateFee({
+      side: order.side,
+      quantity: match.quantity,
+      notional: match.quantity * match.price,
+      venue: order.venue ?? defaultVenue,
+    }),
     at: new Date().toISOString(),
   };
   const filledQuantity = order.filledQuantity + fill.quantity;

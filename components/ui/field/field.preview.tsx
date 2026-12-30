@@ -8,7 +8,7 @@ export function Text() {
   const [value, setValue] = useState('100');
   return (
     <div style={frame}>
-      <TextField label="Quantity" type="number" value={value} onChange={setValue} hint="Whole shares" />
+      <TextField label="Quantity" type="number" value={value} onChange={setValue} unit="kg" hint="Whole kilograms" />
     </div>
   );
 }

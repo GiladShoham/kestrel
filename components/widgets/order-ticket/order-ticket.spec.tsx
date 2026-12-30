@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import type { Quote } from '@kestrel/contracts/market-data';
 import type { OrderDraft } from '@kestrel/contracts/orders';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 import { OrderTicket, type OrderTicketProps } from './index';
@@ -53,6 +53,27 @@ it('cannot be sent without a quantity or while blocked', async () => {
   setUp();
   await userEvent.clear(screen.getByLabelText('Quantity'));
   expect(screen.getByRole<HTMLButtonElement>('button', { name: /^Buy 0/ }).disabled).toBe(true);
+});
+
+it('fills in the quantity from a preset', async () => {
+  const { onDraftChange } = setUp();
+  await userEvent.click(screen.getByRole('button', { name: '500' }));
+  expect(onDraftChange).toHaveBeenLastCalledWith(expect.objectContaining({ quantity: 500 }));
+  expect(screen.getByRole('button', { name: 'Buy 500 ORCA' })).toBeDefined();
+});
+
+it('shows what the order costs in the end, and lets the user pick a venue', async () => {
+  const { onDraftChange } = setUp({ estimate: { price: 181, notional: 18_100, fee: 0.35 } });
+  expect(screen.getByText('$18,100.35')).toBeDefined();
+  await userEvent.click(screen.getByRole('button', { name: 'Dark pool' }));
+  expect(onDraftChange).toHaveBeenLastCalledWith(expect.objectContaining({ venue: 'dark-pool' }));
+});
+
+it('lists recent orders in the chosen instrument', async () => {
+  setUp();
+  expect(within(screen.getByRole('region', { name: 'Recent ORCA orders' })).getAllByRole('listitem')).toHaveLength(2);
+  await userEvent.selectOptions(screen.getByLabelText('Instrument'), 'VELA');
+  expect(within(screen.getByRole('region', { name: 'Recent VELA orders' })).getAllByRole('listitem')).toHaveLength(3);
 });
 
 it('explains why it is blocked', () => {

@@ -25,5 +25,8 @@ const ticket = useOrderTicket('ORCA');
 
 - The two large keys show the bid and the ask. Pressing one picks the side.
 - Switching to a limit order starts from the last price. Switching instrument goes back to a market order, so an old price is never sent for a new instrument.
+- The presets under the quantity fill it in with one press.
+- The venue decides the fee. The cost summary shows the fee, its share of the trade, and what you pay or receive in the end.
+- Recent orders in the chosen instrument are listed under the form.
 - `blockedReason` disables sending and shows why, for example when the kill switch is on.
 - The button always says exactly what it will send.

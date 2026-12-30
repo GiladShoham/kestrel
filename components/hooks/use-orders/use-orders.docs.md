@@ -9,7 +9,7 @@ labels: hook, orders
 ```tsx
 import { useOrders, useOrderTicket } from '@kestrel/hooks/use-orders';
 
-const { orders, cancel } = useOrders();
+const { orders, cancel, cancelAll } = useOrders();
 const ticket = useOrderTicket('ORCA');
 ```
 
